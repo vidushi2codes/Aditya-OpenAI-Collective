@@ -1,4 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenAI Student Collective · Aditya University</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="globe.css"><link rel="preload" as="image" href="earth.png"><link rel="stylesheet" href="tour.css"><link rel="stylesheet" href="edition.css?v=16"><link rel="stylesheet" href="projects.css?v=15"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenAI Student Collective · Aditya University</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="globe.css"><link rel="preload" as="image" href="earth.png"><link rel="stylesheet" href="tour.css"><link rel="stylesheet" href="edition.css?v=16"><link rel="stylesheet" href="projects.css?v=15"><style id="collective-motion">
+#reading-line{position:fixed;inset:0 0 auto;height:3px;z-index:40;background:linear-gradient(90deg,#1369eb 0 78%,#90c1f5 94%,#e0925a);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.hero .flight{position:absolute;left:calc(100% + .01em);bottom:.02em;width:1.91em;height:1.12em;pointer-events:none;overflow:visible}
+.hero .flight svg{position:static;display:block;width:100%;height:100%;overflow:visible}
+.hero .flight path{vector-effect:non-scaling-stroke}
+@media(max-width:820px){.hero .flight{width:1.55em}}
+@media(prefers-reduced-motion:no-preference){
+ header nav a{position:relative}
+ header nav a:after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:100%;background:#1369eb;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+ header nav a:is(:hover,:focus-visible,[aria-current=page]):after{transform:scaleX(1)}
+ .brand img,.proj-body h3 span,.copy .btn span,.kicker:before,.eyebrow:before,.tourTop strong:before{transition:transform .55s cubic-bezier(.17,.84,.26,1)}
+ .brand:hover img,.kicker:hover:before,.tourTop strong:hover:before{transform:rotate(120deg)}
+ .proj-body h3 span{display:inline-block}
+ #projects li:hover h3 span{transform:translate(2px,-2px)}
+ .copy .btn:hover span{transform:translate(3px,3px)}
+ .btn,.tourLink,#tourDots button,.controls button,#exitTour,.pvBar button{transition:scale .24s,background-color .28s,color .24s,box-shadow .3s}
+ .btn:hover,.tourLink:hover{box-shadow:0 8px 20px #10458a26}
+ .btn:active,.tourLink:active,#tourDots button:active,.controls button:active,.pvBar button:active{scale:.94}
+ #photos button,#tourPhotos button{transition:box-shadow .35s,translate .35s}
+ #photos button:hover,#tourPhotos button:hover{translate:0 -3px;box-shadow:0 8px 24px #172e4930}
+ #projectViewer[open]::backdrop,#tourInfo[open]::backdrop,#viewer[open]::backdrop{animation:veil .32s both}
+ @keyframes veil{from{opacity:0}to{opacity:1}}
+ .info figure{transition:rotate .5s ease-out,box-shadow .4s}
+ .info figure:hover{rotate:3deg;box-shadow:0 22px 44px #60392436}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#reading-line{display:none}}
+</style>
+<style>
+#memory-cut{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #projects,#events,#gallery,#about{overflow:clip}
+ #tour{background:#172e49;overflow:clip}
+ #events:before{rotate:var(--orbit,0deg)}
+ #events:after{rotate:calc(-1 * var(--orbit,0deg))}
+ #projects-title span{display:inline-block;transform-origin:0 100%}
+ #projects li{transform-origin:50% 90%}
+ #memory-cut{display:block;position:relative;height:215svh;background:#122a47;color:#fffaf1}
+ #memory-cut .pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,#26568a,transparent 67%),linear-gradient(20deg,#10263f,#153252)}
+ #memory-cut .pin:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#90c1f542 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(transparent,#000 45%,transparent)}
+ .mc-bar{position:absolute;left:6%;right:6%;top:6%;display:flex;align-items:center;gap:16px;font-size:clamp(12px,1vw,16px);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+ .mc-bar i{height:2px;background:#ffffff40;flex:1}
+ .mc-bar b{display:block;height:100%;background:#e0925a;transform-origin:left}
+ .mc-bar span{font-variant-numeric:tabular-nums}
+ .mc-title{position:absolute;top:12%;left:0;white-space:nowrap;line-height:1;font-size:min(15vw,22svh);font-weight:800;letter-spacing:-.08em}
+ .mc-title em{font-family:Georgia,serif;color:#90c1f5;font-weight:normal}
+ .mc-print{position:absolute;top:55%;left:50%;width:min(42vw,62svh);aspect-ratio:1.29;margin:0;box-sizing:border-box;padding:clamp(7px,1vw,16px);background:#fffaf1;box-shadow:0 16px 32px #081c354a,0 2px 6px #07132454;display:flex;flex-direction:column;gap:1.3svh;backface-visibility:hidden}
+ .mc-print img{display:block;height:0;width:100%;flex:1;min-height:0;object-fit:cover}
+ .mc-print figcaption{display:flex;justify-content:space-between;color:#172e49;letter-spacing:-.04em;font-weight:700;font-size:clamp(14px,1.5vw,2.6svh)}
+ .mc-print small{font:600 0.76em monospace;color:#906855;align-self:center}
+ .mc-link{position:absolute;bottom:6%;left:50%;translate:-50% 0;color:white;border-bottom:2px solid #e0925a;white-space:nowrap;padding:6px 0;font-size:17px;font-weight:600}
+ .mc-link:hover{color:#90c1f5}
+ .mc-flower{position:absolute;top:22%;left:83%;width:min(10vw,13svh);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#e0925a 0 15deg,transparent 15deg 30deg);z-index:2}
+ @media(max-width:760px){.mc-print{width:min(76vw,56svh);aspect-ratio:1.03;top:54%}.mc-title{font-size:22vw;top:17%}.mc-flower{left:80%;width:16vw;top:30%}.mc-bar{gap:10px}#memory-cut{height:245svh}}
+ @media(max-height:500px){.mc-print{width:51svh;aspect-ratio:1.28}.mc-link{bottom:2%;font-size:14px}.mc-title{font-size:18svh}.mc-print figcaption{font-size:12px}}
+}
+</style>
+</head>
 <body id="home"><header><div class="wrap row"><a class="brand" href="#home"><img src="logo.svg" width="35" height="35" alt="">OpenAI <span>Aditya University</span></a>
 <nav><a href="#home" aria-current="page">Home</a><a href="#tour">Gallery</a><a href="#projects">Projects</a><a href="#events">Campus phone</a><a href="#gallery">Albums</a><a href="#about">Our team</a></nav>
 <a class="btn" href="https://luma.com/openai-collective-adityauniversity" target="_blank" rel="noopener">Join the collective</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
@@ -39,4 +95,210 @@
 <div id="photos"></div><div role="status" id="progress"></div><button id="retry" hidden>Retry</button></div></div></section>
 <section id="about"><div class="wrap block info"><figure><img src="campus-leads.webp" alt="Anurag Nayak and Apoorva Koche at the OpenAI Student Collective" loading="lazy"><figcaption>Anurag Nayak &amp; Apoorva Koche<br><small>Campus Leads · Aditya University</small></figcaption></figure><div><div class="kicker">Meet your campus leads</div><h2>Inside the <span>Collective</span></h2><p>At Aditya University, we get together to try out ChatGPT and Codex on projects we care about. At <a href="#event/first-commit">First Commit</a>, first-year students built portfolio websites. In our studio sessions, students bring their own ideas and get feedback from peers.</p><p>Have a question or a project in progress? Bring it to our next session. Students from every department are welcome.</p><div class="connect"><a class="btn" href="https://luma.com/openai-collective-adityauniversity" target="_blank" rel="noopener">Get involved</a><a href="#gallery">View gallery</a><a href="#team">Meet the leads</a></div></div></div></section></main><footer class="wrap row">OpenAI Student Collective · Aditya University<a href="https://luma.com/openai-collective-adityauniversity">Follow on Luma</a></footer>
 <dialog id="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close photo">×</button><img alt=""><div class="row"><button id="prev">Previous</button><span id="position"></span><button id="next">Next</button><button id="remove" hidden>Remove</button></div></dialog>
-<script src="app.js?v=16"></script><script src="albums.js"></script><script src="gallery.js?v=16"></script><script src="phone.js?v=16"></script><script src="globe.js"></script><dialog id="tourInfo" aria-labelledby="exhibitName"></dialog><script src="tour.js?v=16"></script><script src="rotunda.min.js?v=16"></script><script src="projects.js?v=15"></script></body></html>
+<script src="app.js?v=16"></script><script src="albums.js"></script><script src="gallery.js?v=16"></script><script src="phone.js?v=16"></script><script src="globe.js"></script><dialog id="tourInfo" aria-labelledby="exhibitName"></dialog><script src="tour.js?v=16"></script><script src="rotunda.min.js?v=16"></script><script src="projects.js?v=15"></script><script>
+;(()=>{
+ const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ if(!Element.prototype.animate||!window.IntersectionObserver)return
+ const ease='cubic-bezier(.18,.83,.23,1)',running=new Set()
+ function play(el,frames,duration=600,delay=0,easing=ease){
+  if(!el||reduced.matches||!el.getClientRects().length)return
+  const a=el.animate(frames,{duration,delay,easing,fill:'backwards'})
+  running.add(a);a.onfinish=a.oncancel=()=>running.delete(a)
+  return a
+ }
+ reduced.addEventListener('change',()=>{if(reduced.matches)for(const a of running)a.cancel()})
+ function rise(el,delay=0,y=25){play(el,[{opacity:0,translate:'0 '+y+'px'},{opacity:1,translate:'0 0'}],610,delay)}
+ const title=one('.hero h1'),word=title.querySelector('span'),line=word.querySelector('svg')
+ const flight=document.createElement('i')
+ flight.className='flight';flight.setAttribute('aria-hidden','true')
+ flight.innerHTML='<svg viewBox="0 0 160 94"><path d="M0 86 C40 87 97 43 65 39 C35 35 55 103 120 36" stroke="#4c7ca4" fill="none" stroke-width="1.7" stroke-dasharray="3 5" stroke-linecap="round"/><g><path d="M101 22L152 6L127 55L121 35Z" fill="#e0925a" stroke="#906855" stroke-linejoin="round" stroke-width="1.5"/><path d="M121 35L152 6L114 29L113 44Z" fill="#fffaf1" stroke="#906855" stroke-width="1.3" stroke-linejoin="round"/></g></svg>'
+ word.append(flight)
+ function fly(){
+  const group=flight.querySelector('g'),path=flight.querySelector('path')
+  const length=path.getTotalLength()
+  const keys=Array.from({length:51},(_,i)=>{
+   const p=path.getPointAtLength(length*i/50)
+   return {transform:'translate('+(p.x-120)+'px,'+(p.y-36)+'px) rotate('+(-16*Math.sin(i/50*2*Math.PI))+'deg)',opacity:Math.min(1,i/6)}
+  })
+  group.style.transformOrigin='120px 36px'
+  play(group,keys,1080,0,'cubic-bezier(.35,0,.18,1)')
+  play(path,[{opacity:0,strokeDashoffset:'55px'},{opacity:1,strokeDashoffset:'0px'}],1080)
+ }
+ if(!location.hash||location.hash==='#home'){
+  all('header .brand,header nav a,header .btn').forEach((el,i)=>rise(el,i*48,-12))
+  rise(one('.location'),65,14)
+  play(title,[{opacity:0,translate:'0 24px',clipPath:'inset(-25% -10% 100% -10%)'},{opacity:1,translate:'0 0',clipPath:'inset(-25% -10% -25% -10%)'}],800,105)
+  play(line,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],630,490)
+  play(flight,[{opacity:0},{opacity:1}],230,680)
+  all('.copy p,.copy a').forEach((el,i)=>rise(el,350+i*85,17))
+  if(!reduced.matches)setTimeout(fly,700)
+ }
+ one('#replay')?.addEventListener('click',fly)
+ const bar=document.createElement('div');bar.id='reading-line';bar.setAttribute('aria-hidden','true');document.body.append(bar)
+ let queued=false
+ function update(){
+  queued=false
+  const ratio=Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))
+  bar.style.transform='scaleX('+ratio+')'
+ }
+ function request(){if(!queued){queued=true;requestAnimationFrame(update)}}
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request);update()
+ const actions=new WeakMap()
+ const observer=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);actions.get(e.target)()}
+ },{rootMargin:'0px 0px -4% 0px'})
+ function enter(el,fn){if(el){actions.set(el,fn);observer.observe(el)}}
+ for(const selector of ['.tourTop strong','.proj-head','#gallery h2','.info>div','#guide']){
+  const el=one(selector);enter(el,()=>rise(el))
+ }
+ function cascade(selector,step){
+  const els=all(selector)
+  els.forEach((el,i)=>enter(el,()=>{
+    const top=el.offsetTop
+    const column=els.slice(0,i).filter(other=>Math.abs(other.offsetTop-top)<6).length
+    rise(el,Math.min(4,column)*step,33)
+  }))
+ }
+ cascade('#photos button',52)
+ enter(one('#device'),()=>{
+  for(const b of all('#guide .counts b')){
+   const value=Number(b.textContent);if(reduced.matches||!value)continue
+   const start=performance.now()
+   function count(t){const p=reduced.matches?1:Math.min(1,(t-start)/740);b.textContent=String(Math.round(value*(1-(1-p)**2))).padStart(2,'0');if(p<1)requestAnimationFrame(count)}
+   requestAnimationFrame(count)
+  }
+ })
+ function watch(el,fn,options={childList:true}){if(el)new MutationObserver(fn).observe(el,options)}
+ watch(one('#photos'),()=>cascade('#photos button',52))
+ watch(one('#tourTitle'),()=>{rise(one('#tourTitle'),0,9);rise(one('#tourCount'),45,6);play(one('#tourDots [aria-current=true]'),[{scale:'.8'},{scale:'1.13'},{scale:'1'}],360)})
+ watch(one('#tourPhotos'),()=>all('#tourPhotos button').slice(0,8).forEach((el,i)=>rise(el,100+i*44,15)))
+ let source
+ document.addEventListener('click',e=>{source=e.target.closest('.proj-art,#photos button,#tourPhotos button')?.getBoundingClientRect()},true)
+ for(const dialog of all('#projectViewer,#viewer,#tourInfo')){
+  watch(dialog,()=>{
+   if(!dialog.open)return
+   if(dialog.id==='tourInfo'){rise(dialog.querySelector('.story'),90,23);return}
+   const box=dialog.getBoundingClientRect(),s=source
+   const dx=s?s.left+s.width/2-box.left-box.width/2:0,dy=s?s.top+s.height/2-box.top-box.height/2:25
+   play(dialog,[{transform:'translate('+dx+'px,'+dy+'px) scale('+(s?s.width/box.width:.9)+')',opacity:.2},{transform:'none',opacity:1}],430)
+   source=null
+  },{attributes:true,attributeFilter:['open']})
+ }
+ watch(one('#viewer img'),()=>rise(one('#viewer img'),0,9),{attributes:true,attributeFilter:['src']})
+})()
+</script>
+<script>
+;(()=>{
+ const q=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s))
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const hero=q('.hero'),art=q('.artwork'),copy=q('.copy'),tour=q('#tour'),room=q('#tourRoom')
+ const cards=list('#projects li'),heading=q('#projects-title span'),phone=q('#device'),apps=list('#apps a,.dock a'),guide=q('#guide'),section=q('#events'),gallery=q('#gallery'),photo=q('.info figure')
+ const reel=document.createElement('section')
+ reel.id='memory-cut';reel.setAttribute('aria-label','Campus photo reel')
+ reel.innerHTML='<div class="pin"><div class="mc-bar">Aditya University<i><b></b></i><span aria-hidden="true"></span></div><div class="mc-title">Behind <em>the scenes</em></div><div class="mc-flower"></div><a class="mc-link" href="#gallery">View photo albums ↓</a></div>'
+ const pin=reel.firstChild
+ const prints=[]
+ for(const [id,n] of [['first-commit',0],['lowkey-co-op',0],['studio-hour',1],['prompt-to-placement',0],['lowkey-co-op',2]]){
+  const url=window.albumImages?.(id)?.[n],event=events.find(e=>e.id===id)
+  if(!url||!event)continue
+  const f=document.createElement('figure')
+  f.className='mc-print'
+  f.innerHTML='<img alt="" loading="lazy"><figcaption><span></span><small></small></figcaption>'
+  f.firstChild.src=url;f.querySelector('span').textContent=event.short||event.name;f.querySelector('small').textContent='AU / 0'+(prints.length+1)
+  pin.insertBefore(f,pin.lastChild);prints.push(f)
+ }
+ if(prints.length)gallery.before(reel)
+ const bar=pin.querySelector('b'),number=pin.querySelector('.mc-bar span'),title=pin.querySelector('.mc-title'),flower=pin.querySelector('.mc-flower')
+ const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x))
+ const touched=new Map()
+ function put(el,prop,value){
+  if(!el)return
+  if(!touched.has(el))touched.set(el,new Set())
+  touched.get(el).add(prop)
+  if(value==='')el.style.removeProperty(prop)
+  else el.style.setProperty(prop,value)
+ }
+ const move=(el,value)=>put(el,'transform',value)
+ let rows=[],pending=false
+ function layout(){
+  rows=[]
+  for(const card of cards){
+   let row=rows.at(-1)
+   if(!row||row[0].offsetTop!==card.offsetTop){row=[];rows.push(row)}
+   row.push(card)
+  }
+  schedule()
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+ function draw(){
+  pending=false
+  if(reduce.matches){for(const [el,props] of touched)for(const prop of props)el.style.removeProperty(prop);touched.clear();return}
+  const H=innerHeight,W=document.documentElement.clientWidth
+  const top=el=>el.getBoundingClientRect().top
+  const out=el=>{const r=el.getBoundingClientRect();return r.top>H+140||r.bottom< -140}
+  if(!out(hero)){
+   const p=clamp(-top(hero)/hero.offsetHeight)
+   move(copy,p?'translate3d('+(-p*9)+'vw,'+(-p*60)+'px,0) rotate('+(-4*p)+'deg)':'')
+   move(art,p?'translate3d(0,'+(p*15)+'%,0) scale('+(1+.29*p)+')':'')
+  }
+  if(!out(tour)&&!room.classList.contains('expanded')){
+   const d=1-smooth((H-top(tour))/(H*.65))
+   move(room,d?'perspective(1600px) rotateX('+(d*23)+'deg) scale('+(1-.22*d)+')':'')
+   put(room,'border-radius',d?48*d+'px':'')
+  }
+  if(!out(q('#projects'))){
+   const d=1-smooth((H-top(heading.parentNode))/(H*.38))
+   move(heading,d?'translateX('+d*32+'vw) rotate('+d*14+'deg)':'')
+   const origin=top(cards[0].parentNode)
+   for(const row of rows){
+    const y=origin+row[0].offsetTop-cards[0].offsetTop
+    row.forEach((card,i)=>{
+     const side=row.length>1?(i-(row.length-1)/2)/((row.length-1)/2):(cards.indexOf(card)%2?1:-1)
+     const d=1-smooth(((H-y)/Math.min(435,H*.54)-.05*i)/.84)
+     put(card,'translate',d?(-side*d*(row.length>1?W*.25:W*.32))+'px '+(d*(65+50*Math.abs(side)))+'px':'')
+     put(card,'rotate',d?(-side*d*22)+'deg':'')
+     put(card,'scale',d?String(1-.25*d):'')
+    })
+   }
+  }
+  if(!out(section)){
+   const progress=clamp((H-top(section))/(H+section.offsetHeight))
+   put(section,'--orbit',progress*114+'deg')
+   const phoneTop=phone.offsetParent===phone.parentNode?top(phone.parentNode)+phone.offsetTop:top(phone.offsetParent)+phone.offsetTop
+   const p=smooth((H-phoneTop)/Math.min(H*.63,530)),d=phone.matches(':focus-within')||!q('#sheet').hidden?0:1-p
+   move(phone,d?'perspective(1200px) translate3d('+d*15+'vw,'+d*72+'px,0) rotateY('+-56*d+'deg) rotateZ('+17*d+'deg) scale('+(1-.34*d)+')':'')
+   apps.forEach((a,i)=>{
+    const v=d?1-smooth((p-.1-i*.044)/.59):0
+    move(a,v?'translate('+v*(i%2?105:-105)+'%,'+v*66+'px) rotate('+v*(i%2?38:-38)+'deg) scale('+(1-v*.65)+')':'')
+   })
+  }
+  if(prints.length&&!out(reel)){
+   const distance=reel.offsetHeight-pin.offsetHeight
+   const t=clamp(-top(reel)/Math.max(1,distance)),spread=smooth(t/.26),travel=clamp((t-.18)/.82)
+   const w=prints[0].offsetWidth,space=w*1.11,mid=(prints.length-1)*travel
+   move(title,'translateX('+(W*.055-t*(Math.max(0,title.offsetWidth-W)+.13*W))+'px)')
+   move(flower,'rotate('+t*370+'deg)')
+   move(bar,'scaleX('+(.05+.95*t)+')')
+   const label='0'+(Math.round(mid)+1)+' / 0'+prints.length
+   if(number.textContent!==label)number.textContent=label
+   prints.forEach((f,i)=>{
+    const delta=i-mid,x=delta*space*spread+(1-spread)*i*w*.033
+    const angle=(i*6-10)*(1-spread)+(Math.sin(i*4+1)*4+delta*3)*spread
+    f.style.zIndex=prints.length-i
+    move(f,'translate(-50%,-50%) translate3d('+x+'px,'+(Math.min(1,Math.abs(delta))*w*.055*spread)+'px,0) rotate('+angle+'deg) scale('+(1-Math.min(1,Math.abs(delta))*.13*spread)+')')
+   })
+  }
+  if(!out(q('#about'))){
+   const d=1-smooth((H-top(photo.parentElement))/(H*.59))
+   move(photo,d?'translateX('+(-d*36)+'vw) rotate('+(-d*29)+'deg)':'')
+  }
+ }
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',layout)
+ addEventListener('pageshow',layout);reduce.addEventListener('change',layout)
+ new ResizeObserver(layout).observe(document.body)
+ new MutationObserver(schedule).observe(q('#sheet'),{attributes:true,attributeFilter:['hidden']})
+ layout()
+})()
+</script>
+</body></html>
